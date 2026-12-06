@@ -48,7 +48,7 @@ corner_msk ← 2=+˝adjm
     (↕≠row) {coords i‿𝕨⌾(𝕩⊸⊏)↩}¨ row
     # "nextrow"Dbg ((∊nextrow)∧¬nextrow ∊ row) / nextrow
     # "nextrow"Dbg nextrow ((∊∘⊣∧¬∘∊)/⊣) row
-    (nextrow (⊣/˜∊∘⊣∧¬∘∊) row)‿(i+1)
+    (⍷nextrow (⊣/˜¬∘∊) row)‿(i+1)
   }•_while_(×·≠⊑) nextrow‿1
 
   g1‿g2‿g3 ← <˘ 1‿2‿3 ⊏ coords
