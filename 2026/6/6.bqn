@@ -3,8 +3,8 @@ MatMul ← +˝∘×⎉1‿∞
 PF ← •ParseFloat
 in ← •FLines ⊑•args
 
-•Show∘‿1⥊ in ↩ (⊑∾PF¨∘(','⊸S)∘(1⊸⊑))¨ ∧PF⌾⊑¨ ('-'⊸S)¨ in
-•Show n ← ⌈´⌈´¨in
+in ↩ (⊑∾PF¨∘(','⊸S)∘(1⊸⊑))¨ ∧PF⌾⊑¨ ('-'⊸S)¨ in
+n ← ⌈´⌈´¨in
 adj ← n‿n⥊0  # adjacency matrix
 {
   adj 1¨⌾((1↓𝕩)⊸⊏)⌾((⊑𝕩)⊸⊏)↩
