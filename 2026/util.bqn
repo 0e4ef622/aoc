@@ -9,5 +9,8 @@ Split ⇐ {
   𝕨𝕊⁼𝕩: ∾⟜𝕨⊸∾´𝕩
 }
 
+# Use 𝕨 as a mask to group 𝕩. i.e., group consecutive runs of 1.
+MaskGroup ⇐ (¬-˜⊢×·+`»⊸>)⊸⊔
+
 MatMul ⇐ +˝∘×⎉1‿∞
 Mat2Inv ⇐ {[[a,b],[c,d]]: [[d,-b],[-c,a]]÷(a×d)-(b×c)}
