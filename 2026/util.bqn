@@ -22,4 +22,7 @@ _unfold ⇐ {seed F _𝕣 v:
   {e‿v←F𝕩⋄r∾↩e⋄v}•_while_{seed≢𝕩} v
   r
 }
-FmtInt ⇐ ⌽·'0'⊸+ {⟨10|𝕩,⌊𝕩÷10⟩}_unfold˜⟜0
+fmtInt ⇐ {
+  F ← ⌽·'0'⊸+ 10⊸(|⋈·⌊÷˜)_unfold˜⟜0
+  (1+×)◶⟨'¯'∾·F-,"0",F⟩
+}
