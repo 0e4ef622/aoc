@@ -16,3 +16,10 @@ _fix ⇐ {𝔽∘⊢⍟≢⟜𝔽_𝕣∘⊢⍟≢⟜𝔽𝕩}
 
 MatMul ⇐ +˝∘×⎉1‿∞
 Mat2Inv ⇐ {[[a,b],[c,d]]: [[d,-b],[-c,a]]÷(a×d)-(b×c)}
+
+_unfold ⇐ {seed F _𝕣 v:
+  r←⟨⟩
+  {e‿v←F𝕩⋄r∾↩e⋄v}•_while_{seed≢𝕩} v
+  r
+}
+FmtInt ⇐ ⌽·'0'⊸+ {⟨10|𝕩,⌊𝕩÷10⟩}_unfold˜⟜0

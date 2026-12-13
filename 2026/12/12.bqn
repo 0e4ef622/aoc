@@ -1,4 +1,4 @@
-⟨Dbg⟩ ← •Import "../util.bqn"
+Dbg‿FmtInt ← •Import "../util.bqn"
 
 lf←@+10
 in ← •FChars⊑•args
@@ -92,4 +92,4 @@ Lift ← {𝕊g:{re⊏g Dijk ⊑𝕩}˘re}˘∘(RecurToGraph⎉¯1‿∞)˜⟜(>
 # "Ld0"Dbg Lift d0
 d8 ← Lift⍟9 d0
 # •Show d8
-•Show ¯1+1‿2⊑(⊑in⍋'T')⊏d8
+•Out FmtInt ¯1+1‿2⊑(⊑in⍋'T')⊏d8
