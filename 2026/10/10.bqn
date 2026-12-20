@@ -1,4 +1,4 @@
-⟨Dbg⟩ ← •Import "../util.bqn"
+Dbg‿Heap ← •Import "../util.bqn"
 in ← •FLines⊑•args
 in ↩ >¨((⊢-˜+`×¬)∘(⟨⟩⊸≡¨)⊔⊢) in
 # •Show in
@@ -41,32 +41,45 @@ dists ← {GridToGraph Bfs ·/·⥊=⟜'S'}¨in
 r ← dists { d𝕊m:
   # "dists"Dbg m≢⊸⥊d
   om ← m
-  h‿w ← ≢m
+  ·‿w ← ≢m
   init ← /'@'=⥊m
   dest ← /'S'=⥊m
-  vis ← ⟨init⟩ •Hashmap ↕1
+  vis ← ⟨init⟩•Hashmap⟨0⟩
   m ↩ m∊".@S"
   ne ← ⥊<˘˘⍉>⟨»m,»˘m,«˘m,«m⟩
   m ⥊↩
   Heur ← ⌈´⊏⟜d
   F ← vis.Get+Heur
+  h ← Heap@
+  h.Push ⟨0,0,init⟩
   # A*
-  { 𝕊q:
-    # "≠q"Dbg ≠q
+  { 𝕊:
+    # "≠h"Dbg ≠h.h
     # "metric"Dbg F ⊑q
     # "state"Dbg '@'¨⌾((⊑q)⊸⊏⥊) om+('.'-'@')×'@'=om
-    dest≡⊑q ? @;
+    vis.Has 2⊑⊑h.h ?
+    (vis.Get 2⊑⊑h.h) < 1⊑⊑h.h ? h.Pop@ ⋄ 1;
+    dest≡2⊑⊑h.h ? 0;
 
-    𝕊q:
-    i ← ⊑q
-    q ↩ 1↓q
+    ·‿·‿i ← h.Pop@
     e ← ⟨-w,¯1,1,w⟩+⌜i
     valid ← e⊏m
     e ↩ (i⊸×˘¬valid)+(e×valid)
-    { px ← vis.Has◶{q∾↩⋈𝕩 ⋄ ∞}‿vis.Get 𝕩
-      𝕩 vis.Set px⌊1+vis.Get i }˘e
-    (⍋F¨)⊸⊏q
-  }•_while_= ⟨init⟩
+    # { px ← vis.Has◶{q∾↩⋈𝕩 ⋄ ∞}‿vis.Get 𝕩
+    #   𝕩 vis.Set px⌊1+vis.Get i }˘e
+    {
+      ¬vis.Has 𝕩 ?
+        𝕩 vis.Set d←1+vis.Get i
+        h.Push ⟨F𝕩,d,𝕩⟩;
+      d ← 1+vis.Get i
+      d<vis.Get 𝕩 ?
+        𝕩 vis.Set d
+        h.Push ⟨F𝕩,d,𝕩⟩; @
+    }˘e
+    1
+  }•_while_⊢ 1
+  "keys"Dbg vis.Keys
+  "vals"Dbg vis.Values
   vis.Get dest
 }¨in
 •Show ×´r
